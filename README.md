@@ -7,6 +7,16 @@ SIM-Monitor 是一个面向个人使用的中国电信 SIM 卡监控工具，用
 > [!IMPORTANT]
 > 手机号的滑块验证和短信验证码必须由账户本人在模拟官方验证流程中完成。SIM-Monitor 不提供自动识别、绕过或代收验证码能力。
 
+## 界面示例
+
+### 通知设置与消息预览
+
+![通知设置与消息预览](docs/images/notification-settings.png)
+
+### 飞书消息推送示例
+
+<img src="docs/images/feishu-message-example.jpg" alt="飞书消息推送示例" width="420">
+
 ## 功能
 
 - **账户管理**：管理多个中国电信手机号，支持启用、停用、软删除、恢复、永久删除和备注。

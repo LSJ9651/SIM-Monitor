@@ -7,12 +7,6 @@ on:
     tags:
       - "v*"
   workflow_dispatch:
-    inputs:
-      deploy:
-        description: "Deploy image to ECS"
-        required: false
-        default: false
-        type: boolean
 
 permissions:
   contents: read
@@ -98,52 +92,3 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-
-      - name: Build local image for archive
-        uses: docker/build-push-action@v6
-        with:
-          context: .
-          platforms: linux/amd64
-          load: true
-          push: false
-          tags: ghcr.io/lsj9651/sim-monitor:latest
-          cache-from: type=gha
-
-      - name: Export image archive
-        run: docker save ghcr.io/lsj9651/sim-monitor:latest | gzip -1 > sim-monitor-image.tar.gz
-
-      - name: Upload image archive
-        uses: actions/upload-artifact@v4
-        with:
-          name: sim-monitor-image
-          path: sim-monitor-image.tar.gz
-          retention-days: 7
-
-  deploy:
-    if: ${{ github.event_name == 'workflow_dispatch' && inputs.deploy }}
-    needs: docker
-    runs-on: ubuntu-latest
-    steps:
-      - name: Download image archive
-        uses: actions/download-artifact@v4
-        with:
-          name: sim-monitor-image
-
-      - name: Configure SSH
-        env:
-          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
-          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
-        run: |
-          install -m 700 -d ~/.ssh
-          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
-          chmod 600 ~/.ssh/deploy_key
-          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
-          chmod 600 ~/.ssh/known_hosts
-
-      - name: Upload image and deploy
-        env:
-          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
-          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
-        run: |
-          scp -i ~/.ssh/deploy_key -o BatchMode=yes sim-monitor-image.tar.gz "$DEPLOY_USER@$DEPLOY_HOST:/opt/sim-monitor/sim-monitor-image.tar.gz"
-          ssh -i ~/.ssh/deploy_key -o BatchMode=yes "$DEPLOY_USER@$DEPLOY_HOST" 'set -e; cd /opt/sim-monitor; gunzip -c sim-monitor-image.tar.gz | sudo -n docker load; rm -f sim-monitor-image.tar.gz; sudo -n docker compose up -d; sudo -n docker compose ps; curl -fsS http://127.0.0.1:8000/health'

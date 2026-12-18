@@ -42,6 +42,8 @@ class P1Transport:
 
 
 def _load_p1_module():
+    if not P1_TELECOM.is_file():
+        pytest.skip("reference project is not included in this checkout")
     spec = importlib.util.spec_from_file_location("p1_telecom_test", P1_TELECOM)
     module = importlib.util.module_from_spec(spec)
     assert spec and spec.loader

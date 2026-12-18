@@ -9,13 +9,20 @@ SIM-Monitor 是一个面向个人使用的中国电信 SIM 卡监控工具，用
 
 ## 界面示例
 
-### 通知设置与消息预览
-
-![通知设置与消息预览](docs/images/notification-settings.png)
-
-### 飞书消息推送示例
-
-<img src="docs/images/feishu-message-example.jpg" alt="飞书消息推送示例" width="420">
+<table>
+  <tr>
+    <td align="center" valign="middle">
+      <img src="docs/images/notification-settings.png" alt="通知设置与消息预览" height="320">
+    </td>
+    <td align="center" valign="middle">
+      <img src="docs/images/feishu-message-example.jpg" alt="飞书消息推送示例" height="320">
+    </td>
+  </tr>
+  <tr>
+    <td align="center">通知设置与消息预览</td>
+    <td align="center">飞书消息推送示例</td>
+  </tr>
+</table>
 
 ## 功能
 

@@ -49,6 +49,13 @@ a {
 }
 
 .admin-aside {
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+  height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
   background: var(--sim-sidebar);
   color: #e8eef7;
   transition: width 0.2s ease;

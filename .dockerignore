@@ -1,0 +1,16 @@
+.git
+.gitignore
+.github
+.venv
+.pytest_cache
+__pycache__
+*.pyc
+research
+backend/.venv
+backend/.pytest_cache
+frontend/node_modules
+frontend/.npm-cache
+frontend/dist
+data
+docs
+*.md.bak

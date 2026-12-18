@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+
+# Runtime data and secrets
+.env
+data/*.sqlite3
+data/*.sqlite3-*
+data/backups/*
+data/logs/*
+data/test-runs/
+!data/backups/.gitkeep
+!data/logs/.gitkeep
+research/*/.venv/
+research/*/__pycache__/
+research/__pycache__/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+frontend/.npm-cache/
+
+# Local documents
+research/
+SIM-Monitor PRD.md

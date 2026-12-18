@@ -1,0 +1,21 @@
+services:
+  sim-monitor:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sim-monitor:latest
+    container_name: sim-monitor
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      SIM_DATA_DIR: /app/data
+      SIM_DATABASE_PATH: /app/data/sim-monitor.sqlite3
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./data:/app/data
+    mem_limit: 512m
+    cpus: 1.0
+    security_opt:
+      - no-new-privileges:true

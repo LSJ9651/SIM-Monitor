@@ -92,3 +92,23 @@ jobs:
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Build local image for archive
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          platforms: linux/amd64
+          load: true
+          push: false
+          tags: ghcr.io/lsj9651/sim-monitor:export
+          cache-from: type=gha
+
+      - name: Export image archive
+        run: docker save ghcr.io/lsj9651/sim-monitor:export | gzip -1 > sim-monitor-image.tar.gz
+
+      - name: Upload image archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: sim-monitor-image
+          path: sim-monitor-image.tar.gz
+          retention-days: 7

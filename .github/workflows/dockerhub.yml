@@ -10,6 +10,7 @@ on:
 
 permissions:
   contents: read
+  packages: write
 
 concurrency:
   group: dockerhub-${{ github.ref }}
@@ -62,11 +63,20 @@ jobs:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
 
+      - name: Login to GitHub Container Registry
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Extract Docker metadata
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ secrets.DOCKERHUB_USERNAME }}/sim-monitor
+          images: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/sim-monitor
+            ghcr.io/lsj9651/sim-monitor
           tags: |
             type=raw,value=latest,enable={{is_default_branch}}
             type=ref,event=tag

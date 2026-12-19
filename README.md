@@ -84,6 +84,9 @@ SIM-Monitor/
 - [API 说明](docs/API.md)
 - [数据库结构](docs/DATABASE.md)
 - [测试报告](docs/TEST_REPORT.md)
+- [发布与版本管理](docs/RELEASING.md)
+
+当前稳定版本：`v1.0.0`。正式版本使用 SemVer 标签发布，并同步提供 Docker Hub 和 GHCR 镜像。
 
 ## 环境要求
 
@@ -138,12 +141,26 @@ curl http://127.0.0.1:8000/health
 
 ### 使用 Docker Hub 预构建镜像
 
-也可以直接使用公开镜像 `lsj9651/sim-monitor:latest`，不需要在服务器上构建：
+也可以直接使用公开镜像，不需要在服务器上构建。生产 Compose 默认固定使用 `1.0.0`，可以在 `.env` 中指定版本：
+
+```env
+SIM_IMAGE=lsj9651/sim-monitor
+SIM_IMAGE_TAG=1.0.0
+```
 
 ```bash
 docker compose -f docker-compose.prod.yml pull
 docker compose -f docker-compose.prod.yml up -d
 ```
+
+升级或回滚只需要修改 `SIM_IMAGE_TAG`，再执行上面的命令：
+
+```bash
+SIM_IMAGE_TAG=1.0.1 docker compose -f docker-compose.prod.yml pull
+SIM_IMAGE_TAG=1.0.1 docker compose -f docker-compose.prod.yml up -d
+```
+
+发布流程、镜像标签规则和回滚步骤见 [发布与版本管理](docs/RELEASING.md)。
 
 ### 3. 通过 SSH 隧道访问
 

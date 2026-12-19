@@ -1,6 +1,6 @@
 services:
   sim-monitor:
-    image: lsj9651/sim-monitor:latest
+    image: ${SIM_IMAGE:-lsj9651/sim-monitor}:${SIM_IMAGE_TAG:-1.0.0}
     container_name: sim-monitor
     restart: unless-stopped
     env_file:
@@ -8,6 +8,7 @@ services:
     environment:
       SIM_DATA_DIR: /app/data
       SIM_DATABASE_PATH: /app/data/sim-monitor.sqlite3
+      SIM_APP_VERSION: ${SIM_IMAGE_TAG:-1.0.0}
     ports:
       - "127.0.0.1:8000:8000"
     volumes:

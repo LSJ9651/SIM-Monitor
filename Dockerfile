@@ -8,10 +8,13 @@ RUN npm run build
 
 FROM python:3.12-slim AS runtime
 
+ARG SIM_APP_VERSION=1.0.0
+
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
     TZ=Asia/Shanghai \
-    PIP_NO_CACHE_DIR=1
+    PIP_NO_CACHE_DIR=1 \
+    SIM_APP_VERSION=${SIM_APP_VERSION}
 
 WORKDIR /app
 
